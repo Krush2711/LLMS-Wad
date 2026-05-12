@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CRUD Table</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input{
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button{
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td{
+            border: 1px solid black;
+        }
+
+        th, td{
+            padding: 10px;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Student CRUD</h1>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<input type="number" id="age" placeholder="Enter Age">
+
+<button onclick="addData()">Add Student</button>
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+
+    </thead>
+
+    <tbody id="tableBody">
+
+    </tbody>
+
+</table>
+
+
+
+<script>
+
+
+// SHOW DATA
+async function showData() {
+
+    const response = await fetch('http://localhost:3000/show');
+
+    const data = await response.json();
+
+    let rows = "";
+
+    data.forEach((item) => {
+
+        rows += `
+
+        <tr>
+
+            <td>
+                <input type="text" id="name-${item._id}" value="${item.name}">
+            </td>
+
+            <td>
+                <input type="number" id="age-${item._id}" value="${item.age}">
+            </td>
+
+            <td>
+                <button onclick="updateData('${item._id}')">
+                    Update
+                </button>
+            </td>
+
+            <td>
+                <button onclick="deleteData('${item._id}')">
+                    Delete
+                </button>
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.getElementById('tableBody').innerHTML = rows;
+
+}
+
+
+
+// ADD DATA
+async function addData() {
+
+    const name = document.getElementById('name').value;
+
+    const age = document.getElementById('age').value;
+
+    await fetch('http://localhost:3000/add', {
+
+        method: 'POST',
+
+        headers: {
+
+            'Content-Type': 'application/json'
+
+        },
+
+        body: JSON.stringify({
+
+            name: name,
+            age: age
+
+        })
+
+    });
+
+    showData();
+
+}
+
+
+
+// UPDATE
+async function updateData(id) {
+
+    const name = document.getElementById(`name-${id}`).value;
+
+    const age = document.getElementById(`age-${id}`).value;
+
+    await fetch(`http://localhost:3000/update/${id}`, {
+
+        method: 'PUT',
+
+        headers: {
+
+            'Content-Type': 'application/json'
+
+        },
+
+        body: JSON.stringify({
+
+            name: name,
+            age: age
+
+        })
+
+    });
+
+    alert('Updated');
+
+    showData();
+
+}
+
+
+
+// DELETE
+async function deleteData(id) {
+
+    await fetch(`http://localhost:3000/delete/${id}`, {
+
+        method: 'DELETE'
+
+    });
+
+    alert('Deleted');
+
+    showData();
+
+}
+
+
+
+// AUTO LOAD TABLE
+showData();
+
+
+</script>
+
+</body>
+</html>

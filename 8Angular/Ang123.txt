@@ -1,0 +1,277 @@
+1] first check node installation:
+
+> node -v
+> npm -v
+
+2] install angular and check:
+
+> npm install -g @angular/cli
+> ng version
+
+Go to vs code
+
+3] go to project folder:
+
+> cd folder name
+
+4] now create angular app and check:
+
+> ng new 2C
+> CSS [y]
+> SSG [n]
+> cd 2C
+> ng serve
+
+5] Create components: These components are created inside the 2C/src/app
+
+> ng generate component register
+> ng generate component login
+> ng generate component dashboard
+
+6] Replace app.route.ts code with:
+
+import { Routes } from '@angular/router';
+
+import { Register } from './register/register';
+
+import { Login } from './login/login';
+
+import { Dashboard } from './dashboard/dashboard';
+
+export const routes: Routes = [
+
+  {
+    path:'',
+    redirectTo:'register',
+    pathMatch:'full'
+  },
+
+  {
+    path:'register',
+    component:Register
+  },
+
+  {
+    path:'login',
+    component:Login
+  },
+
+  {
+    path:'dashboard',
+    component:Dashboard
+  }
+
+];
+
+
+
+7] Replace app.html with:
+
+<router-outlet></router-outlet>
+
+
+
+8] Replace app.ts code with:
+
+import { Component } from '@angular/core';
+
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+
+  selector: 'app-root',
+
+  imports: [RouterOutlet],
+
+  templateUrl: './app.html',
+
+  styleUrl: './app.css'
+
+})
+
+export class App {
+
+}
+
+9] Replace register.component.html code with:
+
+<div class="container">
+
+    <h1>Register Page</h1>
+
+    <input type="text"
+    placeholder="Enter Name">
+
+    <br><br>
+
+    <input type="email"
+    placeholder="Enter Email">
+
+    <br><br>
+
+    <input type="password"
+    placeholder="Enter Password">
+
+    <br><br>
+
+    <a href="/login">
+
+        <button>Register</button>
+
+    </a>
+
+</div>
+
+
+
+10] Replace register.ts with:
+
+import { Component } from '@angular/core';
+
+@Component({
+
+  selector: 'app-register',
+
+  imports: [],
+
+  templateUrl: './register.html',
+
+  styleUrl: './register.css'
+
+})
+
+export class Register {
+
+}
+
+
+
+11] Replace register.component.css code with :
+
+.container{
+    text-align:center;
+    margin-top:100px;
+}
+
+input{
+    width:300px;
+    height:35px;
+}
+
+button{
+    width:150px;
+    height:40px;
+    background-color:skyblue;
+    border:none;
+}
+
+
+12] Replace login.component.html code with :
+
+<div class="container">
+
+    <h1>Login Page</h1>
+
+    <input type="email"
+    placeholder="Enter Email">
+
+    <br><br>
+
+    <input type="password"
+    placeholder="Enter Password">
+
+    <br><br>
+
+    <a href="/dashboard">
+
+        <button>Login</button>
+
+    </a>
+
+</div>
+
+
+13] Replace login.component.css with:
+
+.container{
+    text-align:center;
+    margin-top:100px;
+}
+
+input{
+    width:300px;
+    height:35px;
+}
+
+button{
+    width:150px;
+    height:40px;
+    background-color:lightgreen;
+    border:none;
+}
+
+
+13] Replace login.ts with:
+
+import { Component } from '@angular/core';
+
+@Component({
+
+  selector: 'app-login',
+
+  imports: [],
+
+  templateUrl: './login.html',
+
+  styleUrl: './login.css'
+
+})
+
+export class Login {
+
+}
+
+
+
+14] Replace dashboard.component.html with :
+
+<div class="container">
+
+    <h1>Dashboard</h1>
+
+    <h2>Welcome Shridhar</h2>
+
+    <p>Angular Assignment 2C</p>
+
+</div>
+
+
+
+15] Replace dashboard.component.css with:
+
+ .container{
+    text-align:center;
+    margin-top:100px;
+}
+
+
+16] Replace dashboard.ts with:
+
+import { Component } from '@angular/core';
+
+@Component({
+
+  selector: 'app-dashboard',
+
+  imports: [],
+
+  templateUrl: './dashboard.html',
+
+  styleUrl: './dashboard.css'
+
+})
+
+export class Dashboard {
+
+}
+
